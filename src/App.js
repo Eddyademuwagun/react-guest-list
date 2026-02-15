@@ -4,11 +4,28 @@ import AddGuest from './AddGuest/AddGuest';
 
 export default function App() {
   const [guestList, setGuestList] = useState([]);
+
+  const addGuest = (firstName, lastName) => {
+    console.log(firstName, lastName);
+    console.log(guestList);
+
+    setGuestList((list) => [
+      ...list,
+      {
+        firstName: firstName,
+        lastName: lastName,
+      },
+    ]);
+    console.log(guestList);
+  };
+
   return (
     <div className="App">
       <header className="App-header">
         <h3>Guest List</h3>
-        <AddGuest />
+        <AddGuest prop={addGuest} />
+        {/* for every guest in guestList
+            show <Guest> */}
       </header>
     </div>
   );

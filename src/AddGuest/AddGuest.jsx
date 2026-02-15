@@ -1,28 +1,27 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 
-export default function AddGuest() {
-  const formRef = useRef(null);
-
+export default function AddGuest({ prop }) {
   const [firstName, setFirstName] = useState('');
 
   const [lastName, setLastName] = useState('');
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
+  const handleSubmit = (e) => {
+    // add guest to guestList
+    prop(firstName, lastName);
     setFirstName('');
     setLastName('');
   };
 
   const handleKeyDown = (e) => {
     if (e.key === 'Enter') {
-      console.log(e.key);
-      e.preventDefault();
-      formRef.current?.requestSubmit();
+      // e.preventDefault();
+      e.preventDefault(); // 🔥 REQUIRED
+      handleSubmit();
     }
   };
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit}>
+    <form>
       <label>
         First Name{' '}
         <input
