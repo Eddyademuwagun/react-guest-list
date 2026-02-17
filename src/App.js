@@ -1,22 +1,28 @@
 import './App.css';
 import { useState } from 'react';
 import AddGuest from './AddGuest/AddGuest';
+import ShowGuest from './ShowGuest/ShowGuest';
 
 export default function App() {
-  const [guestList, setGuestList] = useState([]);
+  const [guests, setGuests] = useState([]);
+  const [initialId, setInitialId] = useState(0);
 
   const addGuest = (firstName, lastName) => {
-    console.log(firstName, lastName);
-    console.log(guestList);
-
-    setGuestList((list) => [
+    setInitialId(initialId + 1);
+    setGuests((list) => [
       ...list,
       {
+        id: initialId,
         firstName: firstName,
         lastName: lastName,
+        attending: false,
       },
     ]);
-    console.log(guestList);
+    console.log(guests);
+  };
+
+  const deleteGuest = (id) => {
+    setGuests((prevGuests) => prevGuests.filter((guest) => guest.id !== id));
   };
 
   return (
@@ -24,7 +30,17 @@ export default function App() {
       <header className="App-header">
         <h3>Guest List</h3>
         <AddGuest prop={addGuest} />
-        {/* for every guest in guestList
+        <ul>
+          {' '}
+          {guests.map((guest) => {
+            return (
+              <li key={`guest-${guest.id}`}>
+                <ShowGuest guest={guest} deleteGuest={deleteGuest} />
+              </li>
+            );
+          })}
+        </ul>{' '}
+        {/* for every guest in guests
             show <Guest> */}
       </header>
     </div>
